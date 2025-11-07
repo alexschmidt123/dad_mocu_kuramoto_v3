@@ -30,7 +30,7 @@ if __name__ == '__main__':
     random_a = 1
     
     # Get result folder name from environment variable (set by run.sh)
-    # Format: config_name_YYYYMMDD_HHMMSS
+    # Format: config_name_MMDDYYYY_HHMMSS
     from src.utils.paths import get_result_dir
     experiment_id = os.getenv('MOCU_MODEL_NAME')
     result_folder = get_result_dir(experiment_id)

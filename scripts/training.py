@@ -231,12 +231,32 @@ def main():
             # Print test result every 10 epochs or at the end
             if (epoch + 1) % 10 == 0 or epoch == EPOCH - 1:
                 print('         | Test MSE: %.6f' % loss)
-            if epoch > 5 and loss < min(test_MSE[0:epoch]):
+            
+            # Adaptive minimum epoch threshold: allow saving earlier for short training runs
+            # For short runs (<=20 epochs): save from epoch 2+
+            # For longer runs: save from epoch 5+ (allows initial warmup period)
+            min_save_epoch = 2 if EPOCH <= 20 else 5
+            
+            # Save model if it's better than previous best, or if it's the last epoch (ensure model is always saved)
+            should_save = False
+            if epoch == EPOCH - 1:
+                # Always save on the last epoch to ensure model exists
+                should_save = True
+                save_reason = "final epoch"
+            elif epoch >= min_save_epoch and loss < min(test_MSE[0:epoch]):
+                # Save if it's better than previous best (after minimum epoch threshold)
+                should_save = True
+                save_reason = "best so far"
+            
+            if should_save:
                 # Use centralized path utility
                 model_path = get_model_file(args.name)
+                model_path.parent.mkdir(parents=True, exist_ok=True)  # Ensure directory exists
                 torch.save(model.state_dict(), str(model_path))
-                if (epoch + 1) % 10 != 0:
+                if save_reason == "best so far" and (epoch + 1) % 10 != 0:
                     print('         | Test MSE: %.6f (best, saved)' % loss)
+                elif save_reason == "final epoch":
+                    print('         | Model saved (final epoch)')
 
     # plot and save
     plotCurves(train_MSE, train_rank, test_MSE, EPOCH, args.name)

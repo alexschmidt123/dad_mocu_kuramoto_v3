@@ -71,7 +71,7 @@ AccelerateOED/
 │   └── visualization.py        # Generate plots
 ├── src/                         # Source code
 └── experiments/                 # [Auto-created] All experiment outputs
-    └── N5_config_20250128_143022/    # Each run gets timestamped folder
+    └── N5_config_01282025_143022/    # Each run gets timestamped folder (MMDDYYYY_HHMMSS)
         ├── data/                # Dataset for this experiment
         ├── models/              # Trained model for this experiment
         └── results/             # Results and plots for this experiment

@@ -30,8 +30,8 @@ fi
 # Extract config name from path (e.g., "N5_config" from "configs/N5_config.yaml")
 CONFIG_NAME=$(basename "$CONFIG_FILE" .yaml)
 
-# Generate timestamp for this run
-TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+# Generate timestamp for this run (format: MMDDYYYY_HHMMSS)
+TIMESTAMP=$(date +"%m%d%Y_%H%M%S")
 
 # Create unified experiment ID: config_name_timestamp
 EXPERIMENT_ID="${CONFIG_NAME}_${TIMESTAMP}"
